@@ -1,0 +1,11 @@
+{
+  "name": "push-to-talk",
+  "owner": { "name": "KennyYossy" },
+  "plugins": [
+    {
+      "name": "push-to-talk",
+      "source": "./",
+      "description": "Push-to-talk voice input for Windows: hold a key, speak, release to paste (local Whisper)."
+    }
+  ]
+}

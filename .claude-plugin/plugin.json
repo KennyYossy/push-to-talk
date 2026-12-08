@@ -1,0 +1,73 @@
+{
+  "name": "push-to-talk",
+  "version": "1.0.0",
+  "description": "Push-to-talk voice input for Windows: hold a key to dictate (local Whisper, GPU or CPU), release to paste — and send, in Claude.",
+  "author": {
+    "name": "KennyYossy"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/KennyYossy/push-to-talk",
+  "keywords": [
+    "voice",
+    "dictation",
+    "speech-to-text",
+    "whisper",
+    "push-to-talk",
+    "windows",
+    "japanese"
+  ],
+  "userConfig": {
+    "apps": {
+      "type": "string",
+      "title": "Where it works",
+      "description": "Claude only: Claudeのウィンドウでだけ動く / All apps: Claudeを開いている間はどのアプリでも動く (Enterを押すのはClaudeだけ)",
+      "default": "Claude only",
+      "options": [
+        "Claude only",
+        "All apps"
+      ]
+    },
+    "key": {
+      "type": "string",
+      "title": "Push-to-talk key",
+      "description": "押している間だけ録音するキー",
+      "default": "Right Ctrl",
+      "options": [
+        "Right Ctrl",
+        "Right Alt",
+        "Muhenkan",
+        "Henkan",
+        "F8",
+        "F9"
+      ]
+    },
+    "autoSend": {
+      "type": "boolean",
+      "title": "Send on release",
+      "description": "Claudeでは離した時にEnterも押して送信する (他のアプリでは貼り付けのみ)",
+      "default": true
+    },
+    "engine": {
+      "type": "string",
+      "title": "Speech engine",
+      "description": "Whisper: 高精度・ローカル (setup.ps1 が必要) / Windows: Windows標準の日本語認識 (セットアップ不要・精度低め・Claudeのみ)",
+      "default": "Whisper",
+      "options": [
+        "Whisper",
+        "Windows"
+      ]
+    },
+    "micAlwaysOn": {
+      "type": "boolean",
+      "title": "Keep mic open",
+      "description": "オンにするとマイクを開いたままにして、押してすぐ録音できる (オフ: 押している間だけマイクを使い、約1秒後のポン音から録音)",
+      "default": false
+    },
+    "python": {
+      "type": "string",
+      "title": "Python command",
+      "description": "Whisper用のPython (空欄: ~/.claude-ptt/venv があればそれ、なければ python)",
+      "default": ""
+    }
+  }
+}
